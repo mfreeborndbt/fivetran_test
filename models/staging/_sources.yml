@@ -1,0 +1,60 @@
+version: 2
+
+sources:
+  - name: s3_raw
+    description: "Raw data from S3 source synced via Fivetran"
+    database: MILES_F_FIVETRAN
+    schema: S3
+    tables:
+      - name: austin_weather
+        description: "Raw Austin weather data from S3"
+        columns:
+          - name: _file
+            description: "Fivetran: Source file name"
+          - name: _line
+            description: "Fivetran: Line number in source file"
+          - name: _modified
+            description: "Fivetran: File modification timestamp"
+          - name: _fivetran_synced
+            description: "Fivetran: Timestamp when record was synced"
+          - name: record_time_utc
+            description: "Timestamp of weather observation in UTC"
+          - name: latitude
+            description: "Latitude coordinate"
+          - name: longitude
+            description: "Longitude coordinate"
+          - name: temperature_2_m
+            description: "Temperature at 2 meters height (Celsius)"
+          - name: apparent_temperature
+            description: "Apparent/feels-like temperature (Celsius)"
+          - name: relative_humidity_2_m
+            description: "Relative humidity at 2 meters height (%)"
+          - name: precipitation
+            description: "Precipitation amount (mm)"
+          - name: rain
+            description: "Rain amount (mm)"
+          - name: showers
+            description: "Shower amount (mm)"
+          - name: snowfall
+            description: "Snowfall amount (cm)"
+          - name: weather_code
+            description: "WMO Weather interpretation code"
+          - name: cloud_cover
+            description: "Cloud cover percentage (%)"
+          - name: pressure_msl
+            description: "Pressure at mean sea level (hPa)"
+          - name: surface_pressure
+            description: "Surface pressure (hPa)"
+          - name: wind_speed_10_m
+            description: "Wind speed at 10 meters (km/h)"
+          - name: wind_direction_10_m
+            description: "Wind direction at 10 meters (degrees)"
+          - name: wind_gusts_10_m
+            description: "Wind gusts at 10 meters (km/h)"
+          - name: is_day
+            description: "Whether it is daytime (1) or night (0)"
+          - name: timezone_abbrev
+            description: "Timezone abbreviation"
+          - name: utc_offset_seconds
+            description: "UTC offset in seconds"
+

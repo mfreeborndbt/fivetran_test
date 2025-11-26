@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_austin_weather
+    description: "Staged Austin weather data with cleaned and renamed columns"
+    columns:
+      - name: weather_id
+        description: "Surrogate key generated from timestamp and location"
+        data_tests:
+          - unique
+          - not_null
+      - name: record_time_utc
+        description: "Timestamp of weather observation in UTC"
+      - name: temperature_celsius
+        description: "Temperature at 2 meters height in Celsius"
+      - name: relative_humidity_pct
+        description: "Relative humidity percentage"
+      - name: wind_speed_kmh
+        description: "Wind speed at 10 meters in km/h"
+      - name: precipitation_mm
+        description: "Total precipitation in millimeters"
+

@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: weather_daily
+    description: "Daily weather aggregates for Austin, TX"
+    columns:
+      - name: weather_date
+        description: "Date of weather observations"
+        data_tests:
+          - unique
+          - not_null
+      - name: avg_temperature_celsius
+        description: "Average temperature for the day in Celsius"
+      - name: min_temperature_celsius
+        description: "Minimum temperature for the day"
+      - name: max_temperature_celsius
+        description: "Maximum temperature for the day"
+      - name: total_precipitation_mm
+        description: "Total precipitation for the day in millimeters"
+      - name: observation_count
+        description: "Number of observations recorded for the day"
+
+  - name: weather_hourly
+    description: "Hourly weather aggregates for Austin, TX"
+    columns:
+      - name: weather_hour
+        description: "Hour of weather observations"
+        data_tests:
+          - unique
+          - not_null
+      - name: avg_temperature_celsius
+        description: "Average temperature for the hour"
+      - name: total_precipitation_mm
+        description: "Total precipitation for the hour"
+      - name: observation_count
+        description: "Number of observations in the hour"
+
+  - name: weather_conditions
+    description: "Weather data with categorized conditions and recommendations"
+    columns:
+      - name: weather_id
+        description: "Unique identifier for each weather observation"
+        data_tests:
+          - unique
+          - not_null
+      - name: record_time_utc
+        description: "Timestamp of observation"
+      - name: temperature_category
+        description: "Categorized temperature range"
+      - name: precipitation_category
+        description: "Categorized precipitation intensity"
+      - name: wind_category
+        description: "Wind speed category based on Beaufort scale"
+      - name: comfort_level
+        description: "Overall comfort assessment"
+      - name: outdoor_activity_recommendation
+        description: "Recommendation for outdoor activities"
+

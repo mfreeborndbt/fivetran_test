@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: weather_monthly_summary
+    description: "Monthly weather summary statistics for Austin, TX"
+    columns:
+      - name: weather_month
+        description: "Month of weather data"
+        data_tests:
+          - unique
+          - not_null
+      - name: avg_temperature_celsius
+        description: "Average temperature for the month"
+      - name: min_temperature_celsius
+        description: "Lowest temperature recorded in the month"
+      - name: max_temperature_celsius
+        description: "Highest temperature recorded in the month"
+      - name: total_precipitation_mm
+        description: "Total precipitation for the month"
+      - name: days_with_precipitation
+        description: "Number of days with any precipitation"
+      - name: days_over_30c
+        description: "Number of days with temperature over 30°C"
+      - name: days_in_month
+        description: "Number of days with data in the month"
+
+  - name: weather_overall_stats
+    description: "Overall weather statistics and records for Austin, TX"
+    columns:
+      - name: location
+        description: "Location name"
+      - name: first_observation_date
+        description: "Date of first weather observation"
+      - name: last_observation_date
+        description: "Date of last weather observation"
+      - name: record_low_temperature_celsius
+        description: "All-time record low temperature"
+      - name: record_high_temperature_celsius
+        description: "All-time record high temperature"
+      - name: overall_avg_temperature_celsius
+        description: "Overall average temperature across all observations"
+      - name: pct_days_with_precipitation
+        description: "Percentage of days with precipitation"
+
+  - name: weather_trends
+    description: "Weather trends with moving averages and year-over-year comparisons"
+    columns:
+      - name: weather_date
+        description: "Date of weather observation"
+      - name: temp_7day_moving_avg
+        description: "7-day moving average of temperature"
+      - name: temp_30day_moving_avg
+        description: "30-day moving average of temperature"
+      - name: temp_yoy_change
+        description: "Year-over-year temperature change"
+      - name: season
+        description: "Season of the year"
+
